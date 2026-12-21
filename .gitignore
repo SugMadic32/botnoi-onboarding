@@ -1,0 +1,22 @@
+# secrets
+.env
+.env.*
+*.env
+!.env.example
+
+# Go
+*.exe
+tmp/
+vendor/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

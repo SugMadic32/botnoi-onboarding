@@ -1,0 +1,90 @@
+{
+  "info": {
+    "name": "go-template-full",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "user_id",
+      "value": "PASTE_USER_ID"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Add user",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:1818/api/user/add_user",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"aizen\",\n  \"email\": \"aizen@test.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "2. Get all users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:1818/api/user/users"
+      }
+    },
+    {
+      "name": "3. Get one user",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:1818/api/user/get_user?user_id={{user_id}}"
+      }
+    },
+    {
+      "name": "4. Update user",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:1818/api/user/update_user?user_id={{user_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"aizen_updated\",\n  \"email\": \"new@test.com\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "5. Delete user",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "http://localhost:1818/api/user/delete_user/{{user_id}}"
+      }
+    },
+    {
+      "name": "6. Check IP",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:1818/api/ip/check_ip"
+      }
+    }
+  ]
+}
