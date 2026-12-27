@@ -13,12 +13,19 @@ app = FastAPI()
 S3_BUCKET_NAME = os.getenv("S3_BUCKET_NAME")
 S3_ACCESS_KEY = os.getenv("S3_ACCESS_KEY")
 S3_SECRET_KEY = os.getenv("S3_SECRET_KEY")
+S3_REGION = os.getenv("S3_REGION", "ap-southeast-1")
+# LocalStack: set S3_ENDPOINT=http://localhost:4566 to use it instead of real AWS
+S3_ENDPOINT = os.getenv("S3_ENDPOINT") or None
 
 
 def upload_to_s3(file, object_name):
     try:
         s3 = boto3.client(
-            "s3", aws_access_key_id=S3_ACCESS_KEY, aws_secret_access_key=S3_SECRET_KEY
+            "s3",
+            aws_access_key_id=S3_ACCESS_KEY,
+            aws_secret_access_key=S3_SECRET_KEY,
+            region_name=S3_REGION,
+            endpoint_url=S3_ENDPOINT,
         )
 
         # Upload the file
