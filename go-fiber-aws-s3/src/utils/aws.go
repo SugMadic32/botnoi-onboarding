@@ -17,10 +17,17 @@ func CreateKeyName(userID string) string {
 }
 
 func UploadS3FromString(fileName []byte, keyName string, contentType string) (string, error) {
-	sess, err := session.NewSession(&aws.Config{
+	cfg := &aws.Config{
 		Region:      aws.String(os.Getenv("AWS_REGION")),
 		Credentials: credentials.NewStaticCredentials(os.Getenv("AWS_ACCESS_KEY_ID"), os.Getenv("AWS_SECRET_ACCESS_KEY"), ""),
-	})
+	}
+	// LocalStack: when AWS_ENDPOINT is set (e.g. http://localhost:4566), talk to it instead of real AWS
+	endpoint := os.Getenv("AWS_ENDPOINT")
+	if endpoint != "" {
+		cfg.Endpoint = aws.String(endpoint)
+		cfg.S3ForcePathStyle = aws.Bool(true)
+	}
+	sess, err := session.NewSession(cfg)
 	if err != nil {
 		return "", err
 	}
@@ -51,6 +58,9 @@ func UploadS3FromString(fileName []byte, keyName string, contentType string) (st
 	bucket := os.Getenv("AWS_BUCKET")
 	region := os.Getenv("AWS_REGION")
 	url := "https://" + bucket + ".s3." + region + ".amazonaws.com/" + keyName
+	if endpoint != "" {
+		url = endpoint + "/" + bucket + "/" + keyName
+	}
 
 	return url, nil
 }

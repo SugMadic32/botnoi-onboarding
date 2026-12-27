@@ -7,7 +7,10 @@ import (
 	gw "go-fiber-aws-s3/src/gateways"
 	"go-fiber-aws-s3/src/middlewares"
 	sv "go-fiber-aws-s3/src/services"
+	"log"
 	"os"
+
+	"github.com/joho/godotenv"
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/cors"
@@ -17,10 +20,10 @@ import (
 func main() {
 
 	// // // remove this before deploy ###################
-	// err := godotenv.Load()
-	// if err != nil {
-	// 	log.Fatal("Error loading .env file")
-	// }
+	err := godotenv.Load()
+	if err != nil {
+		log.Fatal("Error loading .env file")
+	}
 	// /// ############################################
 
 	app := fiber.New(configuration.NewFiberConfiguration())
