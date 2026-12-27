@@ -2,7 +2,7 @@
 
 My practice work for the Botnoi backend internship (Go + Python templates).
 
-**Status:** 11 of 14 templates done. The 3 AWS templates (S3, SQS) run locally on LocalStack (in progress).
+**Status:** All 14 templates done. The 3 AWS templates run locally on LocalStack.
 
 - **Name:** Aung Myo (Aizen)
 - **Role:** Backend Developer Intern, iBot Noi Co., Ltd.
