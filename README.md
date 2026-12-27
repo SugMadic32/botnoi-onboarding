@@ -2,7 +2,7 @@
 
 My practice work for the Botnoi backend internship (Go + Python templates).
 
-**Status:** 11 of 14 templates done. The 3 AWS templates (S3, SQS) are waiting for AWS keys.
+**Status:** 11 of 14 templates done. The 3 AWS templates (S3, SQS) run locally on LocalStack (in progress).
 
 - **Name:** Aung Myo (Aizen)
 - **Role:** Backend Developer Intern, iBot Noi Co., Ltd.
@@ -20,12 +20,12 @@ My practice work for the Botnoi backend internship (Go + Python templates).
 | 6 | go-fiber-unittest | Unit tests for a Fiber app |
 | 7 | go-unit-tester | Writing and running Go unit tests |
 | 8 | go_sse_fiber | Server-Sent Events (live updates in the browser) |
-| 9 | go-fiber-aws-s3 | Uploading files to AWS S3 (waiting for AWS keys) |
-| 10 | go_aws_sqs | Message queue: producer sends, consumer saves to MongoDB (waiting for AWS keys) |
+| 9 | go-fiber-aws-s3 | Uploading files to AWS S3 (on LocalStack) |
+| 10 | go_aws_sqs | Message queue: producer sends, consumer saves to MongoDB (on LocalStack) |
 | 11 | podman-template | Running apps in containers with Podman |
 | 12 | locust-template | Load testing with Locust |
 | 13 | python-fastapi-crud | Python FastAPI CRUD API |
-| 14 | python-upload-to-S3 | Python file upload to S3 (waiting for AWS keys) |
+| 14 | python-upload-to-S3 | Python file upload to S3 (on LocalStack) |
 
 ## How to run (Go templates)
 
@@ -37,6 +37,14 @@ go run .
 ```
 
 `.env` files are not in this repo because they contain passwords and keys.
+
+## AWS templates on LocalStack
+
+The 3 AWS templates run against **LocalStack** (fake AWS on my PC, in Podman) instead of real AWS keys.
+
+1. Run `.\localstack-setup.ps1`: it starts LocalStack on `http://localhost:4566` and creates the `botnoi-practice` bucket and `botnoi-practice.fifo` queue.
+2. Copy each template's `.env.example` to `.env` (dummy keys `test` / `test`).
+3. The code uses LocalStack when `AWS_ENDPOINT` (or `S3_ENDPOINT` in Python) is set, and real AWS when it's empty.
 
 ## API testing
 
