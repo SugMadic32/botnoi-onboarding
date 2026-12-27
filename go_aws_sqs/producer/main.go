@@ -33,12 +33,17 @@ func main() {
 		fmt.Println("err load ENV")
 	}
 	// AWS SQS configuration
-	sess, err := session.NewSession(&aws.Config{
+	cfg := &aws.Config{
 		Region:      aws.String(os.Getenv("AWS_REGION")),
 		Credentials: credentials.NewStaticCredentials(os.Getenv("AWS_ACCESS_KEY_ID"), os.Getenv("AWS_SECRET_ACCESS_KEY"), ""),
-	})
+	}
+	// LocalStack: when AWS_ENDPOINT is set (e.g. http://localhost:4566), talk to it instead of real AWS
+	if endpoint := os.Getenv("AWS_ENDPOINT"); endpoint != "" {
+		cfg.Endpoint = aws.String(endpoint)
+	}
+	sess, err := session.NewSession(cfg)
 	if err != nil {
-		return
+		log.Fatalf("Failed to create AWS session: %v", err)
 	}
 	sqsClient = sqs.New(sess)
 	queueURL = os.Getenv("QUEUE_URL") // URL ของคิว SQS
